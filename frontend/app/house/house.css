@@ -1,0 +1,355 @@
+:root {
+    --primary: #fff;
+    --secondary: #d6b26e;
+    --bg-dark: #020316;
+    --panel-bg: rgba(10, 14, 30, 0.85);
+    /* --theme-color set dynamically */
+}
+
+.house-body {
+    background-color: var(--bg-dark);
+    color: #fff;
+    font-family: 'Lato', sans-serif;
+    overflow-x: hidden;
+    cursor: auto;
+    width: 100vw;
+    min-height: 100vh;
+    position: relative;
+}
+
+/* --- CINEMATIC HOUSE PROFILE --- */
+.house-main-content {
+    margin-top: 0px;
+    /* Full screen start */
+    min-height: 100vh;
+    position: relative;
+    background-color: var(--bg-dark);
+    overflow-x: hidden;
+    animation: fadeIn 2s ease-out;
+}
+
+/* Ambient Background Layers (No Mouse Parallax) */
+.cinematic-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-position: center;
+    background-size: cover;
+}
+
+/* 3. Hall (Static Base) */
+.layer-hall {
+    z-index: 1;
+    filter: brightness(0.6) blur(2px);
+    transform: scale(1.05);
+}
+
+/* 1. Stars (Slow Movement) */
+.layer-stars {
+    z-index: 2;
+    background-image: url('https://www.transparenttextures.com/patterns/stardust.png');
+    opacity: 0.6;
+    animation: panSlow 60s infinite linear alternate;
+}
+
+/* 2. Fog (Slower Movement) */
+.layer-fog {
+    z-index: 3;
+    background: linear-gradient(to top, rgba(2, 3, 22, 1), rgba(2, 3, 22, 0.6), transparent);
+    animation: breatheFog 10s infinite ease-in-out;
+}
+
+/* Light Rays */
+.layer-rays {
+    z-index: 4;
+    background: radial-gradient(circle at 50% 0%, rgba(214, 178, 110, 0.08), transparent 60%);
+    animation: pulseLight 8s infinite ease-in-out;
+}
+
+/* --- CONTENT STACKING --- */
+.content-wrapper {
+    position: relative;
+    z-index: 10;
+    padding-bottom: 0px;
+}
+
+/* Banner Section */
+.house-banner-section {
+    height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    position: relative;
+}
+
+.static-crest {
+    width: 280px;
+    height: auto;
+    margin-bottom: 2rem;
+    filter: drop-shadow(0 0 40px rgba(214, 178, 110, 0.3));
+    animation: emblemPulse 6s infinite ease-in-out;
+}
+
+.house-title {
+    font-family: 'Cinzel', serif;
+    font-size: 5rem;
+    color: #fff;
+    text-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+    margin-bottom: 0.2em;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    background: linear-gradient(to bottom, #fff, #bbb);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.house-motto {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-style: italic;
+    color: var(--secondary);
+    margin-bottom: 3rem;
+    text-shadow: 0 4px 10px rgba(0, 0, 0, 0.8);
+    letter-spacing: 0.05em;
+}
+
+.btn-continue {
+    padding: 20px 60px;
+    font-family: 'Cinzel', serif;
+    font-size: 1.2rem;
+    background: transparent;
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-left: 1px solid var(--secondary);
+    border-right: 1px solid var(--secondary);
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.3em;
+    transition: all 0.5s ease;
+    backdrop-filter: blur(5px);
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+.btn-continue:hover {
+    border-color: var(--secondary);
+    box-shadow: 0 0 40px rgba(214, 178, 110, 0.2);
+    background: rgba(214, 178, 110, 0.1);
+    text-shadow: 0 0 10px white;
+}
+
+/* --- HOUSE DETAILS: CARDS WITH DEPTH --- */
+.profile-section {
+    padding: 120px 15%;
+    position: relative;
+    background: var(--bg-dark);
+}
+
+/* Gradient separator */
+.profile-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60%;
+    height: 1px;
+    background: radial-gradient(circle, var(--secondary), transparent);
+    opacity: 0.5;
+    animation: shimmerDivider 5s infinite ease-in-out;
+}
+
+.glass-panel {
+    background: var(--panel-bg);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(10px);
+    padding: 60px;
+    border-radius: 4px;
+    position: relative;
+}
+
+/* Depth effect borders */
+.glass-panel::after {
+    content: '';
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    right: 4px;
+    bottom: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    pointer-events: none;
+}
+
+.section-title {
+    font-family: 'Cinzel', serif;
+    font-size: 2.5rem;
+    color: #fff;
+    text-align: center;
+    margin-bottom: 40px;
+    letter-spacing: 0.2em;
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+}
+
+.section-subtitle {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: #8fa1b3;
+    text-align: center;
+    margin-bottom: 60px;
+    font-style: italic;
+}
+
+.details-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+}
+
+@media (max-width: 768px) {
+    .details-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .house-title {
+        font-size: 2.5rem;
+    }
+}
+
+.card-column h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 1.5rem;
+    color: var(--secondary);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 15px;
+    margin-bottom: 25px;
+    letter-spacing: 0.1em;
+}
+
+.card-list {
+    list-style: none;
+}
+
+.card-list li {
+    padding: 15px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    color: #ccc;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+}
+
+.card-list li::before {
+    content: '◆';
+    color: var(--theme-color);
+    margin-right: 15px;
+    font-size: 0.8rem;
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 18px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.detail-label {
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.2em;
+    color: #667;
+}
+
+.detail-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: #fff;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+}
+
+/* --- KEYFRAMES --- */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes panSlow {
+    from {
+        transform: translateX(-20px);
+    }
+
+    to {
+        transform: translateX(20px);
+    }
+}
+
+@keyframes breatheFog {
+
+    0%,
+    100% {
+        opacity: 0.6;
+    }
+
+    50% {
+        opacity: 0.8;
+    }
+}
+
+@keyframes pulseLight {
+
+    0%,
+    100% {
+        opacity: 0.5;
+    }
+
+    50% {
+        opacity: 0.8;
+    }
+}
+
+@keyframes emblemPulse {
+
+    0%,
+    100% {
+        filter: drop-shadow(0 0 40px rgba(214, 178, 110, 0.3));
+        transform: scale(1);
+    }
+
+    50% {
+        filter: drop-shadow(0 0 60px rgba(214, 178, 110, 0.6));
+        transform: scale(1.02);
+    }
+}
+
+@keyframes shimmerDivider {
+
+    0%,
+    100% {
+        width: 60%;
+        opacity: 0.5;
+    }
+
+    50% {
+        width: 70%;
+        opacity: 0.8;
+    }
+}

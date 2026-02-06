@@ -1,0 +1,487 @@
+/* --- CORE VARIABLES --- */
+:root {
+    --primary-gold: #d6b26e;
+    --primary-glow: rgba(214, 178, 110, 0.6);
+    --ease-cinematic: cubic-bezier(0.25, 1, 0.5, 1);
+
+    /* Theme Defaults (Moonlit) */
+    --theme-color: #a5c9ca;
+    --theme-shadow: #0b1a20;
+    --theme-glow: rgba(165, 201, 202, 0.5);
+}
+
+.sorting-body {
+    background-color: #050510;
+    color: var(--primary-gold);
+    font-family: 'Playfair Display', serif;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    width: 100vw;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 5000;
+    /* Above sidebar */
+    perspective: 2000px;
+}
+
+/* --- TYPOGRAPHY --- */
+.sorting-container h1,
+.sorting-container h2,
+.sorting-container h3 {
+    font-family: 'Cinzel', serif;
+    text-transform: uppercase;
+    text-align: center;
+    position: relative;
+    z-index: 20;
+    pointer-events: none;
+    text-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+}
+
+.sorting-container h1 {
+    font-size: 4rem;
+    letter-spacing: 0.1em;
+    margin-bottom: 1rem;
+    background: linear-gradient(to bottom, #fff, var(--primary-gold));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    opacity: 0;
+    animation: fadeUp 2s var(--ease-cinematic) forwards 0.5s;
+}
+
+.sorting-container h2 {
+    font-size: 1.2rem;
+    letter-spacing: 0.4em;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 3rem;
+    opacity: 0;
+    animation: fadeUp 2s var(--ease-cinematic) forwards 0.8s;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* --- CUSTOM CURSOR --- */
+#cursor-light {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 800px;
+    height: 800px;
+    background: radial-gradient(circle, var(--theme-glow) 0%, transparent 60%);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 5999;
+    mix-blend-mode: screen;
+    opacity: 0.1;
+    transition: background 1s;
+}
+
+#cursor-dot {
+    width: 8px;
+    height: 8px;
+    background: #fff;
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 6000;
+    box-shadow: 0 0 10px #fff, 0 0 20px var(--theme-color);
+    transition: box-shadow 0.3s;
+}
+
+/* --- BACKGROUND SYSTEM --- */
+.bg-layer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    opacity: 0;
+    transition: opacity 2s ease-in-out, transform 0.1s linear;
+    z-index: 0;
+    transform: scale(1.1);
+    /* Buffer for parallax */
+}
+
+.bg-layer.active {
+    opacity: 1;
+}
+
+/* Cinematic Overlays */
+#fog {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 200%;
+    height: 100%;
+    background: url('https://raw.githubusercontent.com/danielstuart14/CSS_FOG_ANIMATION/master/fog1.png') repeat-x;
+    background-size: 50% 100%;
+    opacity: 0.4;
+    animation: fogFlow 120s linear infinite;
+    z-index: 1;
+    pointer-events: none;
+    mix-blend-mode: overlay;
+}
+
+#vignette {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, transparent 30%, #000 100%);
+    z-index: 2;
+    pointer-events: none;
+}
+
+@keyframes fogFlow {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+/* --- STAGE & SCENES --- */
+#stage {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.scene {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    /* overridden by JS/React logic but good default */
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 1s var(--ease-cinematic), filter 1s var(--ease-cinematic), transform 1s;
+    filter: blur(20px);
+    transform: scale(1.1);
+}
+
+.scene.active {
+    opacity: 1;
+    pointer-events: auto;
+    filter: blur(0);
+    transform: scale(1);
+}
+
+/* --- CARDS --- */
+.sorting-cards-container {
+    display: flex;
+    gap: 40px;
+    perspective: 1500px;
+}
+
+.sorting-card {
+    width: 280px;
+    height: 460px;
+    position: relative;
+    border-radius: 140px 140px 20px 20px;
+    /* Arched Window */
+    background: #000;
+    overflow: hidden;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8);
+    transform-style: preserve-3d;
+    transition: all 0.6s var(--ease-cinematic);
+    /* Initial entry state handled by JS/CSS animations */
+    opacity: 0;
+    transform: translateY(50px);
+    cursor: pointer;
+}
+
+.sorting-card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1.5s var(--ease-cinematic), filter 0.8s;
+    filter: brightness(0.8) sepia(0.2) contrast(1.1);
+}
+
+.sorting-card-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent 60%);
+    border-radius: inherit;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: 0.5s;
+}
+
+.sorting-card-title {
+    position: absolute;
+    bottom: 40px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    font-family: 'Cinzel', serif;
+    color: #fff;
+    font-size: 1.2rem;
+    letter-spacing: 0.15em;
+    text-shadow: 0 0 20px var(--theme-color);
+    transform: translateY(10px);
+    opacity: 0.8;
+    transition: 0.5s;
+    pointer-events: none;
+}
+
+/* HOVER EFFECTS */
+.sorting-card:hover {
+    transform: translateY(-20px) scale(1.02);
+    box-shadow: 0 50px 100px rgba(0, 0, 0, 0.9), 0 0 30px var(--theme-glow);
+    z-index: 100;
+}
+
+.sorting-card:hover .sorting-card-img {
+    transform: scale(1.15);
+    filter: brightness(1.2) sepia(0) contrast(1.2);
+}
+
+.sorting-card:hover .sorting-card-title {
+    transform: translateY(0);
+    opacity: 1;
+    color: var(--primary-gold);
+}
+
+.sorting-card:hover .sorting-card-overlay {
+    border-color: var(--primary-gold);
+    box-shadow: inset 0 0 30px var(--theme-glow);
+}
+
+/* --- BUTTONS --- */
+.btn-main {
+    padding: 1.2rem 3.5rem;
+    font-family: 'Cinzel', serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.2em;
+    color: var(--primary-gold);
+    background: transparent;
+    border: 1px solid rgba(214, 178, 110, 0.3);
+    position: relative;
+    overflow: hidden;
+    transition: 0.5s;
+    margin-top: 2rem;
+    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6));
+    cursor: pointer;
+}
+
+.btn-main::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    transition: 0.6s;
+}
+
+.btn-main:hover {
+    border-color: var(--primary-gold);
+    box-shadow: 0 0 20px var(--primary-glow);
+    color: #fff;
+    background: rgba(0, 0, 0, 0.4);
+}
+
+.btn-main:hover::before {
+    left: 100%;
+}
+
+/* --- RESULT SCREEN --- */
+#result-content {
+    text-align: center;
+}
+
+.crest-large {
+    font-size: 8rem;
+    margin-bottom: 2rem;
+    filter: drop-shadow(0 0 40px var(--theme-color));
+}
+
+/* --- ENTRANCE ANIMATIONS --- */
+.scene.active .sorting-card {
+    animation: enterCard 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+.scene.active .sorting-card:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.scene.active .sorting-card:nth-child(2) {
+    animation-delay: 0.3s;
+}
+
+.scene.active .sorting-card:nth-child(3) {
+    animation-delay: 0.5s;
+}
+
+@keyframes enterCard {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* --- PET SELECTION --- */
+#s-pets h1 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+}
+
+#s-pets h2 {
+    font-size: 1.2rem;
+    color: #aaa;
+    margin-bottom: 3rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+}
+
+.pet-card {
+    width: 250px;
+    height: 400px;
+    margin: 0 15px;
+    background: linear-gradient(180deg, rgba(20, 20, 30, 0.9), rgba(0, 0, 0, 0.95));
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 200px 200px 20px 20px;
+    /* Arch shape */
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+    transition: 0.4s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    padding-bottom: 2rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.pet-card:hover {
+    transform: translateY(-10px) scale(1.05);
+    border-color: var(--primary-gold);
+    box-shadow: 0 0 30px rgba(214, 178, 110, 0.3);
+}
+
+.pet-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.4s;
+    filter: grayscale(0.3) brightness(0.7);
+    z-index: 0;
+}
+
+.pet-card:hover .pet-img {
+    filter: grayscale(0) brightness(1.1);
+    transform: scale(1.1);
+}
+
+.pet-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 70%;
+    background: linear-gradient(to top, rgba(0, 0, 0, 1), transparent);
+    z-index: 1;
+}
+
+.pet-label {
+    position: relative;
+    z-index: 2;
+    font-family: 'Cinzel';
+    font-size: 1.5rem;
+    color: #fff;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.btn-pet {
+    position: relative;
+    z-index: 2;
+    padding: 0.8rem 2rem;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: rgba(0, 0, 0, 0.5);
+    color: #ccc;
+    font-family: 'Cinzel';
+    letter-spacing: 0.1em;
+    transition: 0.3s;
+    opacity: 0;
+    transform: translateY(10px);
+}
+
+.pet-card:hover .btn-pet {
+    opacity: 1;
+    transform: translateY(0);
+    border-color: var(--primary-gold);
+    color: var(--primary-gold);
+}
+
+.crystal-ball-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* background-image: url('antigravity/crystal-ball-transparent.png'); Handled in JS/React */
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 2s ease;
+    pointer-events: none;
+}
+
+.scene.active .crystal-ball-bg {
+    opacity: 1;
+    animation: breathe 6s infinite ease-in-out;
+}
+
+@keyframes breathe {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.05);
+    }
+}
